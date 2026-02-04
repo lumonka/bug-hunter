@@ -22,19 +22,17 @@ const getLanguageExtension = (lang: string) => {
 
 export default function QuestPage({ quest, onCorrect }: any) {
   // Инициализируем состояние с учётом текущего задания
-  const [code, setCode] = useState('');
-  const [feedback, setFeedback] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
-  const [isChecking, setIsChecking] = useState(false);
-  const [showHint, setShowHint] = useState(false);
-  const [hintHiddenPermanently, setHintHiddenPermanently] = useState(false);
+const [code, setCode] = useState('');
+const [feedback, setFeedback] = useState<{ type: 'success' | 'error' | null; message: string }>({ type: null, message: '' });
+const [isChecking, setIsChecking] = useState(false);
+const [hintHiddenPermanently, setHintHiddenPermanently] = useState(false);
 
   // 🔁 Сбрасываем состояние при смене задания
-  useEffect(() => {
-    setCode('');
-    setFeedback({ type: null, message: '' });
-    setShowHint(false);
-    setHintHiddenPermanently(false);
-  }, [quest.id]);
+useEffect(() => {
+  setCode('');
+  setFeedback({ type: null, message: '' });
+  setHintHiddenPermanently(false);
+}, [quest.id]);
 
   const hideHintForever = () => {
   setHintHiddenPermanently(true);
