@@ -13,3 +13,4 @@ export async function checkAnswer(questId: number, code: string) {
   });
   return res.json();
 }
+
